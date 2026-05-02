@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Editorial design system — warm paper, deep ink, single ember accent */
+
+@layer base {
+  :root {
+    /* Paper & ink */
+    --background: 38 30% 96%;          /* warm off-white paper */
+    --foreground: 30 12% 12%;          /* deep ink */
+
+    --card: 38 30% 96%;
+    --card-foreground: 30 12% 12%;
+
+    --popover: 38 28% 98%;
+    --popover-foreground: 30 12% 12%;
+
+    /* Primary = ink */
+    --primary: 30 14% 14%;
+    --primary-foreground: 38 30% 96%;
+
+    /* Secondary = warm stone */
+    --secondary: 36 16% 88%;
+    --secondary-foreground: 30 12% 18%;
+
+    --muted: 36 18% 91%;
+    --muted-foreground: 30 8% 38%;
+
+    /* Accent = ember/oxblood — used sparingly */
+    --accent: 12 62% 42%;
+    --accent-foreground: 38 30% 96%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 38 30% 96%;
+
+    --border: 32 14% 82%;
+    --input: 32 14% 82%;
+    --ring: 12 62% 42%;
+
+    --radius: 0.25rem;
+
+    /* Editorial extensions */
+    --paper: 38 30% 96%;
+    --paper-deep: 36 22% 92%;
+    --rule: 30 12% 12%;
+    --ink-soft: 30 8% 32%;
+    --ember: 12 62% 42%;
+    --ember-soft: 18 55% 55%;
+
+    --font-display: "Fraunces", ui-serif, Georgia, serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --shadow-paper: 0 1px 0 hsl(var(--rule) / 0.06), 0 24px 48px -28px hsl(var(--rule) / 0.18);
+    --shadow-card: 0 1px 0 hsl(var(--rule) / 0.04), 0 12px 28px -20px hsl(var(--rule) / 0.22);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--ember) / 0.85);
+    color: hsl(var(--paper));
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .editorial-rule {
+    background-image: linear-gradient(to right, hsl(var(--rule)) 0 1px, transparent 1px);
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+    background-position: top;
+  }
+
+  .small-caps {
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.16em;
+    font-weight: 500;
+  }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: radial-gradient(hsl(var(--rule)) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+
+  .skill-chip {
+    @apply inline-flex items-center px-2 py-0.5 text-[11px] tracking-wide border border-border text-muted-foreground rounded-sm font-mono;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+}
